@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LOTUS DEWA - Cek Winrate</title>
+<style>
+    body {
+        font-family: "Orbitron", sans-serif;
+        background: radial-gradient(circle at top, #5100a8, #0a0014);
+        color: #fff;
+        text-align: center;
+        padding-top: 80px;
+    }
+
+    .container {
+        width: 340px;
+        margin: auto;
+        background: rgba(40, 0, 70, 0.7);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 25px #b300ff;
+        backdrop-filter: blur(6px);
+    }
+
+    h2 {
+        font-size: 28px;
+        color: #d066ff;
+        text-shadow: 0 0 12px #ff00ff;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: none;
+        background: #2a0048;
+        color: #fff;
+        font-size: 16px;
+        text-align: center;
+        outline: none;
+        box-shadow: 0 0 10px #9900ff;
+    }
+
+    button {
+        width: 95%;
+        padding: 12px;
+        margin-top: 15px;
+        background: #c400ff;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 0 15px #ff00ff;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #e100ff;
+        box-shadow: 0 0 20px #ff33ff;
+    }
+
+    #hasil {
+        margin-top: 25px;
+        font-size: 30px;
+        font-weight: bold;
+        color: #00ffea;
+        text-shadow: 0 0 12px #00fff6;
+    }
+
+    /* Loading Style */
+    .loader {
+        margin: 20px auto;
+        border: 5px solid #3a0058;
+        border-top: 5px solid #ff00ff;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>LOTUS DEWA</h2>
+
+    <input id="userid" type="text" placeholder="Masukkan User ID">
+
+    <button onclick="cekWinrate()">Cek Winrate</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+function cekWinrate() {
+    const userid = document.getElementById("userid").value;
+
+    if (userid.trim() === "") {
+        alert("User ID harus diisi!");
+        return;
+    }
+
+    // Tampilkan loading
+    document.getElementById("hasil").innerHTML = '<div class="loader"></div>';
+
+    // Setelah 2 detik, tampilkan hasil winrate
+    setTimeout(() => {
+        const winrate = Math.floor(Math.random() * 10) + 90;
+        document.getElementById("hasil").innerHTML = 
+            "Winrate Anda:<br>" + winrate + "%";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
